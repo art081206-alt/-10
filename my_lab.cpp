@@ -1,41 +1,39 @@
 #include "my_lab.h"
 #include <iostream>
-#include <iomanip>
-#include <cmath>
 
-int read_data(int &n, double (&a)[MAX_N]) {
-    std::cout << "Введите n: ";
-    if (!(std::cin >> n) || n < 1 || n >= MAX_N) return 1;
-    
-    std::cout << "Введите " << n << " чисел:\n";
-    for (int i = 0; i < n; ++i) {
-        if (!(std::cin >> a[i])) return 2;
+const char* my_strpbrk(const char* string, const char* strCharSet) {
+    if (!string || !strCharSet) return nullptr;
+    for (const char* s = string; *s != '\0'; ++s) {
+        for (const char* c = strCharSet; *c != '\0'; ++c) {
+            if (*s == *c) return s;
+        }
     }
-    return 0;
+    return nullptr;
 }
 
-int multiply_linear(double (&p)[MAX_N], int &deg, double a) {
-    double temp[MAX_N] = {0.0};
-    
-    for (int i = 0; i <= deg; ++i) {
-        temp[i + 1] += p[i];
-        temp[i]     -= a * p[i];
-    }
-    
-    for (int i = 0; i <= deg + 1; ++i) {
-        p[i] = temp[i];
-    }
-    ++deg;
-    return 0;
-}
+int run_strpbrk_tests() {
+    int errors = 0;
+    const char* res;
 
-int print_polynomial(const double (&p)[MAX_N], int deg) {
-    std::cout << std::fixed << std::setprecision(4);
-    std::cout << "Результат:\n";
-    
-    for (int i = deg; i >= 0; --i) {
-        double val = (std::abs(p[i]) < 1e-9) ? 0.0 : p[i];
-        std::cout << "a[" << i << "] = " << val << "\n";
-    }
-    return 0;
+    res = my_strpbrk("hello world", "aeiou");
+    if (!res || *res != 'e') { std::cout << "Test 1: FAIL\n"; errors++; }
+    else std::cout << "Test 1: PASS\n";
+
+    res = my_strpbrk("abcdef", "xyz");
+    if (res != nullptr) { std::cout << "Test 2: FAIL\n"; errors++; }
+    else std::cout << "Test 2: PASS\n";
+
+    res = my_strpbrk("start", "s");
+    if (!res || *res != 's') { std::cout << "Test 3: FAIL\n"; errors++; }
+    else std::cout << "Test 3: PASS\n";
+
+    res = my_strpbrk("end!", "!@#");
+    if (!res || *res != '!') { std::cout << "Test 4: FAIL\n"; errors++; }
+    else std::cout << "Test 4: PASS\n";
+
+    if (my_strpbrk(nullptr, "a") != nullptr || my_strpbrk("a", nullptr) != nullptr) {
+        std::cout << "Test 5: FAIL\n"; errors++;
+    } else std::cout << "Test 5: PASS\n";
+
+    return (errors == 0) ? 0 : 1;
 }
